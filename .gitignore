@@ -1,0 +1,46 @@
+# Keil Generated output files in the sub-directories .\Listings and .\Objects
+*.lst
+*.o
+*.d
+*.crf
+*.lnp
+*.axf
+*.htm
+*.build_log.htm
+*.dep
+*.iex
+*.i
+*.bin
+*.hex
+SI/
+MDK-ARM/DebugConfig
+
+MDK-ARM/RTE
+MDK-ARM/UART_IDLE
+*.scvd
+*.__i
+*.log
+#Keil Project screen layout file
+!/MDK-ARM/*.uvoptx
+!/MDK-ARM/*.uvprojx
+
+#JLINK file
+JLinkLog.txt
+
+*.map
+*.json
+*._ia
+RTE_Components.h
+sentinel_gimbal_main/MDK-ARM/RTE/_standard_robot/RTE_Components.h
+sentinel_gimbal_auxiliary/MDK-ARM/RTE/_standard_robot/RTE_Components.h
+sentinel_gimbal_chassis/MDK-ARM/RTE/_standard_robot/RTE_Components.h
+sentinel_gimbal_only_dm/MDK-ARM/RTE/_standard_robot/RTE_Components.h
+sentinel_chassis/MDK-ARM/Nu_Link_Driver.ini
+sentinel_chassis/MDK-ARM/pemicro_connection_settings.ini
+
+
+*.86136
+sentinel_gimbal_auxiliary/MDK-ARM/standard_robot.uvguix.86136
+#sentinel_gimbal_auxiliary/MDK-ARM/standard_robot.uvoptx
+#sentinel_gimbal_auxiliary/MDK-ARM/standard_robot.uvprojx
+sentinel_gimbal_main/MDK-ARM/standard_robot.uvguix.86136
