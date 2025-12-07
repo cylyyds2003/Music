@@ -26,7 +26,8 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
-
+#include "music.h"
+#include "stdio.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -97,8 +98,8 @@ int main(void)
   MX_TIM1_Init();
   MX_TIM2_Init();
   /* USER CODE BEGIN 2 */
-  HAL_TIM_Base_Start_IT(&htim1);
   HAL_TIM_PWM_Start(&htim2, TIM_CHANNEL_1);
+  HAL_TIM_Base_Start_IT(&htim1);
   // 初始化音乐模块（加载歌曲、启动 UART 接收）
   MusicInit();
   /* USER CODE END 2 */
@@ -110,6 +111,13 @@ int main(void)
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
+    const MusicHandler_t* ptr = GetMusicHandler();
+    for(uint8_t i = 0; i < MUSIC_NUM; i++)
+    {
+        const Music_t* music = &ptr->Music[i];
+        printf("Music %d: Name=\"%s\", Length=%d\r\n", i, music->Name, music->Length);
+    }
+    HAL_Delay(2000);
   }
   /* USER CODE END 3 */
 }
@@ -154,6 +162,13 @@ void SystemClock_Config(void)
 }
 
 /* USER CODE BEGIN 4 */
+int fputc(int ch, FILE *f)
+{
+  /* 发送一个字节数据到串口DEBUG_USART */
+  HAL_UART_Transmit(&huart1, (uint8_t *)&ch, 1, 1000);
+
+  return (ch);
+}
 
 /* USER CODE END 4 */
 
